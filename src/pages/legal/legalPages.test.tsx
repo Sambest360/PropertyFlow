@@ -177,6 +177,51 @@ describe('legal pages', () => {
     expect(s8).not.toMatch(/\bprocess\b/i)
   })
 
+  it('LK-2: terms s3 says you must be 18 or older', () => {
+    const terms = html(<TermsPage />)
+    const s3Start = terms.indexOf('>3. Accounts</h2>')
+    expect(s3Start).toBeGreaterThan(-1)
+    const s3 = terms.slice(s3Start, terms.indexOf('</section>', s3Start))
+    expect(s3).toContain('<li>You must be 18 or older to create an account or use Lekaya Rentals.</li>')
+  })
+
+  it('LK-3: terms s4 points to the Contact page for take-downs, with no review or response promise', () => {
+    const terms = html(<TermsPage />)
+    const s4Start = terms.indexOf('>4. Listings and agencies</h2>')
+    expect(s4Start).toBeGreaterThan(-1)
+    const s4Markup = terms.slice(s4Start, terms.indexOf('</section>', s4Start))
+    expect(s4Markup).toMatch(/<li>To report unlawful content or request a take-down, see our <a [^>]*href="\/contact"[^>]*>Contact page<\/a>\.<\/li>/)
+    const s4 = sectionText(terms, '4. Listings and agencies')
+    expect(s4).not.toMatch(/\b(review|investigate|respond to|answer)s?\b[^.<]{0,30}\b(reports?|notices?|requests?)\b/i)
+    expect(s4).not.toMatch(/we will (review|respond|reply|answer|investigate|remove)/i)
+    expect(textOf(terms)).not.toMatch(/safe harbou?r|ISPA|Chapter XI/i)
+  })
+
+  it('LK-3: contact page has a take-down section using the support email and the details to include', () => {
+    const contact = html(<ContactPage />)
+    const s = sectionText(contact, 'Report content or request a take-down')
+    expect(s).toContain(`email ${LEGAL_ENTITY.supportEmail}.`)
+    for (const item of [
+      'Your name and contact details',
+      'The exact listing, photo, or content and its URL',
+      'Why you believe the content is unlawful or infringes your rights',
+      'A good-faith statement that the information in your notice is accurate',
+    ]) {
+      expect(s, item).toContain(item)
+    }
+    const start = contact.indexOf('>Report content or request a take-down</h2>')
+    const markup = contact.slice(start, contact.indexOf('</section>', start))
+    expect(markup).toContain(`href="mailto:${LEGAL_ENTITY.supportEmail}"`)
+    expect(s).not.toMatch(/we will (review|respond|reply|answer|investigate|remove)/i)
+    expect(textOf(contact)).not.toMatch(/safe harbou?r|ISPA|Chapter XI/i)
+  })
+
+  it('LK-1..LK-4: no page claims to be POPIA or ECTA compliant', () => {
+    for (const out of [html(<PrivacyPage />), html(<TermsPage />), html(<ContactPage />)]) {
+      expect(textOf(out)).not.toMatch(/\b(POPIA|ECTA)[- ]compliant\b/i)
+    }
+  })
+
   it('Oscar W7: a request about agency-held information is passed to the agency (inbox ownership is a human item)', () => {
     const s8 = sectionText(html(<PrivacyPage />), '8. Your rights')
     expect(s8).toContain('For information an agency or landlord controls, we will pass your request to them and help them answer it.')

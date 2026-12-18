@@ -174,6 +174,8 @@ type AuthContextValue = {
     profile?: import('../lib/verification').VerificationProfile
     documents?: import('../lib/verification').VerificationDocument[]
     landlordFocus?: 'rentals' | 'guesthouses' | 'both'
+    /** Ticked "I am 18 or older and I accept the Terms of Service and Privacy Policy". */
+    acceptedTermsAndAge?: boolean
   }) => Promise<{ user: AppUser; bootstrap: boolean }>
   logout: () => Promise<void>
   /** P0-session (R8): full anonymous wipe — sign out + clear every artifact.

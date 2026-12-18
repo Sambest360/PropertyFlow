@@ -465,6 +465,7 @@ app.post('/api/auth/register', async (c) => {
         uploadedAt: string
       }>
       landlordFocus?: string
+      acceptedTermsAndAge?: boolean
     }
     const emailGate = authEmailRateLimit(String(body.email ?? ''))
     if (!emailGate.ok) {
@@ -482,6 +483,7 @@ app.post('/api/auth/register', async (c) => {
       profile: body.profile,
       documents: body.documents,
       landlordFocus: body.landlordFocus,
+      acceptedTermsAndAge: body.acceptedTermsAndAge === true,
     })
     const token = issueSession(c, result.user)
     // Welcome email + confirm-your-email link; registration never waits on email.

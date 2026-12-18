@@ -597,7 +597,7 @@ describe('D3 change-password: revocation, reissue and the 10-character minimum',
     const res = await app.request('/api/auth/register', {
       method: 'POST',
       headers: json(null),
-      body: JSON.stringify({ email: 'new9@example.test', password: NINE, firstName: 'N', lastName: 'N' }),
+      body: JSON.stringify({ email: 'new9@example.test', password: NINE, firstName: 'N', lastName: 'N', acceptedTermsAndAge: true }),
     })
     expect(res.status).toBe(400)
     expect(((await res.json()) as { message: string }).message).toMatch(/at least 10 characters/)

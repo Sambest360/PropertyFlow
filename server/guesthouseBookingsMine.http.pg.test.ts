@@ -121,7 +121,7 @@ describe.skipIf(!url)('GH-2: my bookings only by account, never by matching emai
     expect(booked.status, JSON.stringify(booked.json)).toBe(200)
     victimRef = booked.json.reference
     const reg = await call('POST', '/api/auth/register', null, {
-      email: VICTIM, password: ['gh2', 'stranger', 'pw', '12'].join('-'), firstName: 'Stranger', lastName: 'Danger', phone: '+27 83 000 0000', role: 'tenant',
+      email: VICTIM, password: ['gh2', 'stranger', 'pw', '12'].join('-'), firstName: 'Stranger', lastName: 'Danger', phone: '+27 83 000 0000', role: 'tenant', acceptedTermsAndAge: true,
     }, '10.80.2.2')
     expect(reg.status, JSON.stringify(reg.json)).toBe(201)
     const mine = await call('GET', '/api/stays/bookings/mine', reg.json.token as string)

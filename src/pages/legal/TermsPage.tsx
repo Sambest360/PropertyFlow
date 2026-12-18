@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { LEGAL_ENTITY } from '../../lib/legalEntity'
 import { Entity, LegalPage, List, Section } from './LegalPage'
 
@@ -29,6 +30,7 @@ export default function TermsPage() {
       <Section title="3. Accounts">
         <List
           items={[
+            `You must be 18 or older to create an account or use ${brand}.`,
             'Give accurate details and keep them up to date.',
             'Keep your password private; you are responsible for activity on your account.',
             'Agencies are responsible for the staff accounts they create and the access they give them.',
@@ -43,6 +45,13 @@ export default function TermsPage() {
             'Agencies and landlords are responsible for their listings being accurate, lawful and properly mandated.',
             'Estate agencies remain responsible for complying with the Property Practitioners Act and its regulations, including trust account rules; the platform supports, but does not replace, their own records and obligations.',
             'We may remove listings or content that is misleading, unlawful or breaches these terms.',
+            <>
+              To report unlawful content or request a take-down, see our{' '}
+              <Link className="text-primary underline" to="/contact">
+                Contact page
+              </Link>
+              .
+            </>,
           ]}
         />
       </Section>

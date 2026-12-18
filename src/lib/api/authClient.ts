@@ -123,6 +123,7 @@ export async function apiRegister(input: {
   profile?: VerificationProfile
   documents?: VerificationDocument[]
   landlordFocus?: 'rentals' | 'guesthouses' | 'both'
+  acceptedTermsAndAge?: boolean
 }): Promise<AuthResponse> {
   const res = await fetchWithTimeout(`${API_BASE}/api/auth/register`, {
     method: 'POST',
@@ -139,6 +140,7 @@ export async function apiRegister(input: {
       profile: input.profile,
       documents: input.documents,
       landlordFocus: input.landlordFocus,
+      acceptedTermsAndAge: input.acceptedTermsAndAge,
     }),
   })
   const data = await parseJson<AuthResponse>(res)

@@ -795,6 +795,7 @@ describe('Jim B8: reserved super-admin emails', () => {
         lastName: 'Lory',
         phone: '0820000000',
         role: 'tenant',
+        acceptedTermsAndAge: true,
       }),
     })
     expect(res.status).toBe(403)

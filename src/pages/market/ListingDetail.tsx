@@ -731,6 +731,13 @@ export default function ListingDetail() {
                 ? 'Book viewing slot'
                 : 'Request viewing'}
         </Button>
+        <p className="text-center text-xs text-ink-500" data-testid="enquiry-privacy-notice">
+          We share these details with the listing agent. See our{' '}
+          <Link to="/privacy" className="font-semibold text-primary hover:underline">
+            Privacy Policy
+          </Link>
+          .
+        </p>
         {!isAuthenticated ? (
           <div className="space-y-2">
             <Link to={applyHref}>
