@@ -419,6 +419,8 @@ export type RegisterInput = {
   documents?: VerificationDocMeta[]
   /** Landlords: what they deal in. */
   landlordFocus?: unknown
+  /** Public sign-up: user ticked "I am 18 or older and I accept the Terms and Privacy Policy". */
+  acceptedTermsAndAge?: boolean
 }
 
 const LANDLORD_PORTFOLIO_PERMISSIONS = [
@@ -494,6 +496,15 @@ export async function registerUser(input: RegisterInput): Promise<{ user: Sessio
 
   const total = await countUsers()
   const bootstrap = total === 0
+  // Public sign-ups must confirm they are 18+ and accept the Terms and Privacy Policy.
+  // The first-user bootstrap (empty users table) stays exempt so fresh installs work.
+  if (!bootstrap && input.acceptedTermsAndAge !== true) {
+    const err = new Error(
+      'Please confirm you are 18 or older and accept the Terms of Service and Privacy Policy',
+    ) as Error & { status: number }
+    err.status = 400
+    throw err
+  }
   if (!bootstrap && isReservedSuperAdminEmail(email)) {
     const err = new Error('This email address is reserved') as Error & { status: number }
     err.status = 403

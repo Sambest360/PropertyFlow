@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { LEGAL_ENTITY } from '../lib/legalEntity'
-import { Entity, Section } from './legal/LegalPage'
+import { Entity, List, Section } from './legal/LegalPage'
 import { LIST_WITH_US_PATH } from './auth/registerRole'
 
 /**
@@ -46,6 +46,20 @@ export default function ContactPage() {
           </Link>
           .
         </p>
+      </Section>
+      <Section title="Report content or request a take-down">
+        <p>
+          To report a listing, photo or other content you believe is unlawful or infringes your rights, email{' '}
+          <Entity field="supportEmail" />. Please include:
+        </p>
+        <List
+          items={[
+            'Your name and contact details',
+            'The exact listing, photo, or content and its URL',
+            'Why you believe the content is unlawful or infringes your rights',
+            'A good-faith statement that the information in your notice is accurate',
+          ]}
+        />
       </Section>
       <Section title="List with us">
         <p>

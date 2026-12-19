@@ -117,6 +117,8 @@ export default function RegisterPage() {
 
   const [bootstrapNeeded, setBootstrapNeeded] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [acceptedTermsAndAge, setAcceptedTermsAndAge] = useState(false)
+  const [consentError, setConsentError] = useState<string | null>(null)
 
   // P0-session (R8): auth pages are anonymous zones. A previous user's live
   // session (shared browser / stale tab) must never hydrate here —
@@ -287,6 +289,10 @@ export default function RegisterPage() {
       await goNext()
       return
     }
+    if (!acceptedTermsAndAge) {
+      setConsentError('Please confirm you are 18 or older and accept the Terms of Service and Privacy Policy.')
+      return
+    }
     if (await warnValidation(validateStep3())) return
     setBusy(true)
     try {
@@ -302,6 +308,7 @@ export default function RegisterPage() {
         profile,
         documents: role === 'tenant' ? undefined : documents,
         landlordFocus: role === 'landlord' ? (landlordFocus ?? 'both') : undefined,
+        acceptedTermsAndAge,
       })
       navigate(
         role === 'landlord' && landlordFocus === 'guesthouses' && !result.bootstrap ? '/workspace/guesthouses' : postRegisterPath(role, result.bootstrap, next),
@@ -694,12 +701,43 @@ export default function RegisterPage() {
         </div>
 
         {!bootstrapNeeded && (
-          <p className="text-center text-xs text-ink-400">
-            By creating an account you agree to use Lekaya for legitimate property activity.{' '}
-            <Link to="/login" className="font-semibold text-primary hover:underline">
-              Already registered?
-            </Link>
-          </p>
+          <div className="space-y-2">
+            <label htmlFor="reg-accept-terms" className="flex items-start gap-2 text-sm text-ink">
+              <input
+                id="reg-accept-terms"
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
+                checked={acceptedTermsAndAge}
+                aria-required="true"
+                aria-invalid={consentError ? true : undefined}
+                aria-describedby={consentError ? 'reg-accept-terms-error' : undefined}
+                onChange={(e) => {
+                  setAcceptedTermsAndAge(e.target.checked)
+                  if (e.target.checked) setConsentError(null)
+                }}
+              />
+              <span>
+                I am 18 or older and I accept the{' '}
+                <Link to="/terms" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                  Privacy Policy
+                </Link>
+              </span>
+            </label>
+            {consentError ? (
+              <p id="reg-accept-terms-error" role="alert" className="text-sm text-red-600">
+                {consentError}
+              </p>
+            ) : null}
+            <p className="text-center text-xs text-ink-400">
+              <Link to="/login" className="font-semibold text-primary hover:underline">
+                Already registered?
+              </Link>
+            </p>
+          </div>
         )}
       </form>
     </AuthShell>
